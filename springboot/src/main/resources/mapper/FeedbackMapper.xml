@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.FeedbackMapper">
+
+    <select id="selectAll" resultType="com.example.entity.Feedback">
+        select feedback.*, user.name as userName, user.avatar as userAvatar, admin.name as adminName, admin.avatar as adminAvatar from feedback
+        left join user on feedback.user_id = user.id
+        left join admin on feedback.admin_id = admin.id
+        <where>
+            <if test="id != null"> and feedback.id = #{id}</if>
+            <if test="userId != null"> and feedback.user_id = #{userId}</if>
+            <if test="userName != null"> and user.name like concat('%', #{userName}, '%')</if>
+            <if test="userAvatar != null"> and user.avatar like concat('%', #{userAvatar}, '%')</if>
+            <if test="feedbackContent != null"> and feedback.feedback_content like concat('%', #{feedbackContent}, '%')</if>
+            <if test="feedbackTime != null"> and feedback.feedback_time like concat('%', #{feedbackTime}, '%')</if>
+            <if test="adminId != null"> and feedback.admin_id = #{adminId}</if>
+            <if test="adminName != null"> and admin.name like concat('%', #{adminName}, '%')</if>
+            <if test="adminAvatar != null"> and admin.avatar like concat('%', #{adminAvatar}, '%')</if>
+            <if test="replyContent != null"> and feedback.reply_content like concat('%', #{replyContent}, '%')</if>
+            <if test="replyTime != null"> and feedback.reply_time like concat('%', #{replyTime}, '%')</if>
+            <if test="status != null"> and feedback.status like concat('%', #{status}, '%')</if>
+        </where>
+        order by id desc
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.Feedback">
+        select * from `feedback`
+        where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from `feedback`
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.Feedback" useGeneratedKeys="true" keyProperty="id">
+        insert into `feedback`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="feedbackContent != null">feedback_content,</if>
+            <if test="feedbackTime != null">feedback_time,</if>
+            <if test="adminId != null">admin_id,</if>
+            <if test="replyContent != null">reply_content,</if>
+            <if test="replyTime != null">reply_time,</if>
+            <if test="status != null">status,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="feedbackContent != null">#{feedbackContent},</if>
+            <if test="feedbackTime != null">#{feedbackTime},</if>
+            <if test="adminId != null">#{adminId},</if>
+            <if test="replyContent != null">#{replyContent},</if>
+            <if test="replyTime != null">#{replyTime},</if>
+            <if test="status != null">#{status},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.Feedback">
+        update `feedback`
+        <set>
+            <if test="userId != null">
+                user_id = #{userId},
+            </if>
+            <if test="feedbackContent != null">
+                feedback_content = #{feedbackContent},
+            </if>
+            <if test="feedbackTime != null">
+                feedback_time = #{feedbackTime},
+            </if>
+            <if test="adminId != null">
+                admin_id = #{adminId},
+            </if>
+            <if test="replyContent != null">
+                reply_content = #{replyContent},
+            </if>
+            <if test="replyTime != null">
+                reply_time = #{replyTime},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+        </set>
+        where id = #{id} 
+    </update>
+
+</mapper>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.CreditScoreMapper">
+
+    <select id="selectAll" resultType="com.example.entity.CreditScore">
+        select credit_score.*, user.name as userName from credit_score
+        left join user on credit_score.user_id = user.id
+        <where>
+            <if test="id != null"> and credit_score.id = #{id}</if>
+            <if test="userId != null"> and credit_score.user_id = #{userId}</if>
+            <if test="userName != null"> and user.name like concat('%', #{userName}, '%')</if>
+            <if test="typeName != null"> and credit_score.type_name like concat('%', #{typeName}, '%')</if>
+            <if test="score != null"> and credit_score.score = #{score}</if>
+            <if test="reason != null"> and credit_score.reason like concat('%', #{reason}, '%')</if>
+            <if test="createTime != null"> and credit_score.create_time like concat('%', #{createTime}, '%')</if>
+        </where>
+        order by id desc
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.CreditScore">
+        select * from `credit_score`
+        where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from `credit_score`
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.CreditScore" useGeneratedKeys="true" keyProperty="id">
+        insert into `credit_score`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="typeName != null">type_name,</if>
+            <if test="score != null">score,</if>
+            <if test="reason != null">reason,</if>
+            <if test="createTime != null">create_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="typeName != null">#{typeName},</if>
+            <if test="score != null">#{score},</if>
+            <if test="reason != null">#{reason},</if>
+            <if test="createTime != null">#{createTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.CreditScore">
+        update `credit_score`
+        <set>
+            <if test="userId != null">
+                user_id = #{userId},
+            </if>
+            <if test="typeName != null">
+                type_name = #{typeName},
+            </if>
+            <if test="score != null">
+                score = #{score},
+            </if>
+            <if test="reason != null">
+                reason = #{reason},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime},
+            </if>
+        </set>
+        where id = #{id} 
+    </update>
+
+</mapper>

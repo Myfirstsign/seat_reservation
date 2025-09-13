@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.RoomMapper">
+
+    <select id="selectAll" resultType="com.example.entity.Room">
+        select room.* from room
+        <where>
+            <if test="id != null"> and room.id = #{id}</if>
+            <if test="name != null"> and room.name like concat('%', #{name}, '%')</if>
+            <if test="img != null"> and room.img like concat('%', #{img}, '%')</if>
+            <if test="address != null"> and room.address like concat('%', #{address}, '%')</if>
+            <if test="principalName != null"> and room.principal_name like concat('%', #{principalName}, '%')</if>
+            <if test="principalPhone != null"> and room.principal_phone like concat('%', #{principalPhone}, '%')</if>
+        </where>
+        order by id desc
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.Room">
+        select * from `room`
+        where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from `room`
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.Room" useGeneratedKeys="true" keyProperty="id">
+        insert into `room`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="name != null">name,</if>
+            <if test="img != null">img,</if>
+            <if test="address != null">address,</if>
+            <if test="principalName != null">principal_name,</if>
+            <if test="principalPhone != null">principal_phone,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="name != null">#{name},</if>
+            <if test="img != null">#{img},</if>
+            <if test="address != null">#{address},</if>
+            <if test="principalName != null">#{principalName},</if>
+            <if test="principalPhone != null">#{principalPhone},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.Room">
+        update `room`
+        <set>
+            <if test="name != null">
+                name = #{name},
+            </if>
+            <if test="img != null">
+                img = #{img},
+            </if>
+            <if test="address != null">
+                address = #{address},
+            </if>
+            <if test="principalName != null">
+                principal_name = #{principalName},
+            </if>
+            <if test="principalPhone != null">
+                principal_phone = #{principalPhone},
+            </if>
+        </set>
+        where id = #{id} 
+    </update>
+
+</mapper>

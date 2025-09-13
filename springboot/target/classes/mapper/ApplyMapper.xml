@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.ApplyMapper">
+
+    <select id="selectAll" resultType="com.example.entity.Apply">
+        select apply.*, user.name as userName, room.name as roomName, seat.seat_number as seatSeatNumber from apply
+        left join user on apply.user_id = user.id
+        left join room on apply.room_id = room.id
+        left join seat on apply.seat_id = seat.id
+        <where>
+            <if test="id != null"> and apply.id = #{id}</if>
+            <if test="userId != null"> and apply.user_id = #{userId}</if>
+            <if test="userName != null"> and user.name like concat('%', #{userName}, '%')</if>
+            <if test="roomId != null"> and apply.room_id = #{roomId}</if>
+            <if test="roomName != null"> and room.name like concat('%', #{roomName}, '%')</if>
+            <if test="seatId != null"> and apply.seat_id = #{seatId}</if>
+            <if test="seatSeatNumber != null"> and seat.seat_number like concat('%', #{seatSeatNumber}, '%')</if>
+            <if test="day != null"> and apply.day like concat('%', #{day}, '%')</if>
+            <if test="startTime != null"> and apply.start_time like concat('%', #{startTime}, '%')</if>
+            <if test="endTime != null"> and apply.end_time like concat('%', #{endTime}, '%')</if>
+            <if test="reason != null"> and apply.reason like concat('%', #{reason}, '%')</if>
+            <if test="createTime != null"> and apply.create_time like concat('%', #{createTime}, '%')</if>
+            <if test="status != null"> and apply.status like concat('%', #{status}, '%')</if>
+        </where>
+        order by id desc
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.Apply">
+        select * from `apply`
+        where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from `apply`
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.Apply" useGeneratedKeys="true" keyProperty="id">
+        insert into `apply`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="roomId != null">room_id,</if>
+            <if test="seatId != null">seat_id,</if>
+            <if test="day != null">day,</if>
+            <if test="startTime != null">start_time,</if>
+            <if test="endTime != null">end_time,</if>
+            <if test="reason != null">reason,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="status != null">status,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="roomId != null">#{roomId},</if>
+            <if test="seatId != null">#{seatId},</if>
+            <if test="day != null">#{day},</if>
+            <if test="startTime != null">#{startTime},</if>
+            <if test="endTime != null">#{endTime},</if>
+            <if test="reason != null">#{reason},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="status != null">#{status},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.Apply">
+        update `apply`
+        <set>
+            <if test="userId != null">
+                user_id = #{userId},
+            </if>
+            <if test="roomId != null">
+                room_id = #{roomId},
+            </if>
+            <if test="seatId != null">
+                seat_id = #{seatId},
+            </if>
+            <if test="day != null">
+                day = #{day},
+            </if>
+            <if test="startTime != null">
+                start_time = #{startTime},
+            </if>
+            <if test="endTime != null">
+                end_time = #{endTime},
+            </if>
+            <if test="reason != null">
+                reason = #{reason},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+        </set>
+        where id = #{id} 
+    </update>
+
+</mapper>

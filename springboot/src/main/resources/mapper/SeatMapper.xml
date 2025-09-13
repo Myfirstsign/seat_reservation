@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.SeatMapper">
+
+    <select id="selectAll" resultType="com.example.entity.Seat">
+        select seat.*, room.name as roomName from seat
+        left join room on seat.room_id = room.id
+        <where>
+            <if test="id != null"> and seat.id = #{id}</if>
+            <if test="roomId != null"> and seat.room_id = #{roomId}</if>
+            <if test="roomName != null"> and room.name like concat('%', #{roomName}, '%')</if>
+            <if test="seatNumber != null"> and seat.seat_number like concat('%', #{seatNumber}, '%')</if>
+            <if test="address != null"> and seat.address like concat('%', #{address}, '%')</if>
+            <if test="status != null"> and seat.status like concat('%', #{status}, '%')</if>
+        </where>
+        order by id desc
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.Seat">
+        select * from `seat`
+        where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from `seat`
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.Seat" useGeneratedKeys="true" keyProperty="id">
+        insert into `seat`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="roomId != null">room_id,</if>
+            <if test="seatNumber != null">seat_number,</if>
+            <if test="address != null">address,</if>
+            <if test="status != null">status,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="roomId != null">#{roomId},</if>
+            <if test="seatNumber != null">#{seatNumber},</if>
+            <if test="address != null">#{address},</if>
+            <if test="status != null">#{status},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.Seat">
+        update `seat`
+        <set>
+            <if test="roomId != null">
+                room_id = #{roomId},
+            </if>
+            <if test="seatNumber != null">
+                seat_number = #{seatNumber},
+            </if>
+            <if test="address != null">
+                address = #{address},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+        </set>
+        where id = #{id} 
+    </update>
+
+</mapper>
